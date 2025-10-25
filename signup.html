@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Signup</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>CVCraft</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="login.html">Login</a>
+      <a href="signup.html" class="active">Signup</a>
+    </nav>
+    
+
+  </header>
+
+  <main>
+    <div class="form-container">
+      <h2>Create Account</h2>
+      <form id="signupForm">
+        <label for="username">Username</label>
+        <input type="text" id="username" placeholder="Enter your username">
+
+        <label for="email">Email</label>
+        <input type="email" id="email" placeholder="Enter your email">
+
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="Enter your password">
+
+        <label for="confirmPassword">Confirm Password</label>
+        <input type="password" id="confirmPassword" placeholder="Confirm your password">
+
+        <button type="submit">Sign Up</button>
+      </form>
+      <p class="small-note">Already have an account? <a href="login.html">Login here</a></p>
+    </div>
+  </main>
+
+  <script src="signup.js"></script>
+
+
+ <script>
+document.addEventListener("DOMContentLoaded", () => {
+  const nav = document.querySelector("nav");
+  const loggedInUser = localStorage.getItem("loggedInUser");
+
+  if (!nav) return;
+
+  const loginLink = nav.querySelector('a[href="login.html"]');
+  const signupLink = nav.querySelector('a[href="signup.html"]');
+
+  if (loggedInUser) {
+    // Remove Login/Signup links
+    if (loginLink) loginLink.remove();
+    if (signupLink) signupLink.remove();
+
+    // Add Logout button if not already added
+    if (!document.getElementById("navLogout")) {
+      const logoutBtn = document.createElement("a");
+      logoutBtn.href = "#";
+      logoutBtn.id = "navLogout";
+      logoutBtn.textContent = "Logout";
+      logoutBtn.addEventListener("click", () => {
+        localStorage.removeItem("loggedInUser"); // clear login state
+        window.location.href = "index.html"; // redirect to home page
+      });
+      nav.appendChild(logoutBtn);
+    }
+  }
+});
+</script>
+
+</body>
+</html>

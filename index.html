@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CVCraft — Build Your Perfect Resume</title>
+  
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <h1>CVCraft</h1>
+    <nav>
+      <a href="index.html" class="active">Home</a>
+      <a href="template.html">Templates</a>
+      <a href="create.html">Create</a>
+      <a href="signup.html">Sign up</a>
+      <a href="login.html">Log in</a>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section 
+    class="hero" 
+    style="background: 
+      linear-gradient(rgba(255,255,255,0.9), rgba(230,240,255,0.9)),
+      url('herobg.jpg') no-repeat center center / cover;">
+    <div class="hero-content">
+      <h2>Create a Professional Resume in Minutes</h2>
+      <p>Choose a template, customize it, and download your polished resume instantly.</p>
+      <a href="create.html" class="btn-primary">Get Started</a>
+    </div>
+  </section>
+
+  <!-- Resume Template Previews -->
+  <section class="templates">
+    <h2>Our Templates</h2>
+    <div class="template-grid">
+      <div class="template-card">
+        <img src="modern.jpg" alt="Modern Template" />
+        <h3>Modern</h3>
+      </div>
+      <div class="template-card">
+        <img src="claasic.png" alt="Classic Template" />
+        <h3>Classic</h3>
+      </div>
+      <div class="template-card">
+        <img src="creative.jpg" alt="Creative Template" />
+        <h3>Creative</h3>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="testimonials">
+    <h2>What Our Users Say</h2>
+    <div class="testimonial-grid">
+      <div class="testimonial-card">
+        <p>“CVCraft helped me land my first job! The templates are clean and professional.”</p>
+        <h4>– Riya Sharma</h4>
+      </div>
+      <div class="testimonial-card">
+        <p>“I loved how easy it was to customize everything. Highly recommend!”</p>
+        <h4>– Arjun Patel</h4>
+      </div>
+      <div class="testimonial-card">
+        <p>“Beautiful layouts and instant download. Perfect for last-minute applications.”</p>
+        <h4>– Sneha Verma</h4>
+      </div>
+    </div>
+  </section>
+
+  <!-- About/Details -->
+  <section class="about">
+    <h2>Why Choose CVCraft?</h2>
+    <div class="about-content">
+      <p>
+        CVCraft helps students and professionals design beautiful resumes effortlessly.
+        Our platform offers modern templates, real-time preview, and easy customization options.
+      </p>
+      <ul>
+        <li>✅ Simple and intuitive design</li>
+        <li>✅ Multiple template choices</li>
+        <li>✅ Instant PDF download</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Contact Form -->
+  <section class="contact">
+    <h2>Contact Us</h2>
+    <form class="contact-form">
+      <input type="text" placeholder="Your Name" required />
+      <input type="email" placeholder="Your Email" required />
+      <textarea placeholder="Your Message" rows="4" required></textarea>
+      <button type="submit" class="btn-primary">Send Message</button>
+    </form>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 CVCraft. All rights reserved.</p>
+  </footer>
+
+  <script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const nav = document.querySelector("nav");
+    const loggedInUser = localStorage.getItem("loggedInUser");
+
+    if (!nav) return;
+
+    const loginLink = nav.querySelector('a[href="login.html"]');
+    const signupLink = nav.querySelector('a[href="signup.html"]');
+
+    if (loggedInUser) {
+      // Remove Login/Signup links
+      if (loginLink) loginLink.remove();
+      if (signupLink) signupLink.remove();
+
+      // Add Logout button if not already added
+      if (!document.getElementById("navLogout")) {
+        const logoutBtn = document.createElement("a");
+        logoutBtn.href = "#";
+        logoutBtn.id = "navLogout";
+        logoutBtn.textContent = "Logout";
+        logoutBtn.addEventListener("click", () => {
+          localStorage.removeItem("loggedInUser"); // clear login state
+          window.location.href = "index.html"; // redirect to home page
+        });
+        nav.appendChild(logoutBtn);
+      }
+    }
+  });
+  </script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>CVCraft — Templates</title>
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>CVCraft</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="template.html" class="active">Templates</a>
+      <a href="create.html">Create</a>
+      <a href="signup.html">Sign up</a>
+      <a href="login.html">Log in</a>
+    </nav>
+  </header>
+
+  <!-- ✅ Template Page with Background and Previews -->
+  <main class="template-page">
+    <h2>Choose a Template</h2>
+
+    <section id="modern">
+      <h3>Modern</h3>
+      <img src="modern.jpg" 
+           alt="Modern Template Preview" 
+           class="template-preview">
+      <p>Clean, minimal layout — perfect for tech or corporate roles.</p>
+      <a href="create.html?template=modern" class="button">Use this Template</a>
+    </section>
+
+    <section id="classic">
+      <h3>Classic</h3>
+      <img src="claasic.png" 
+           alt="Classic Template Preview" 
+           class="template-preview">
+      <p>Elegant structure with timeless formatting — great for academics and civil jobs.</p>
+      <a href="create.html?template=classic" class="button">Use this Template</a>
+    </section>
+
+    <section id="creative">
+      <h3>Creative</h3>
+      <img src="creative.jpg" 
+           alt="Creative Template Preview" 
+           class="template-preview">
+      <p>Vibrant design with visual highlights — ideal for designers or marketers.</p>
+      <a href="create.html?template=creative" class="button">Use this Template</a>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 CVCraft</p>
+  </footer>
+
+  <!-- ✅ Auth Script -->
+  <script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const nav = document.querySelector("nav");
+    const loggedInUser = localStorage.getItem("loggedInUser");
+
+    if (!nav) return;
+
+    const loginLink = nav.querySelector('a[href="login.html"]');
+    const signupLink = nav.querySelector('a[href="signup.html"]');
+
+    if (loggedInUser) {
+      // Remove Login/Signup links
+      if (loginLink) loginLink.remove();
+      if (signupLink) signupLink.remove();
+
+      // Add Logout button if not already added
+      if (!document.getElementById("navLogout")) {
+        const logoutBtn = document.createElement("a");
+        logoutBtn.href = "#";
+        logoutBtn.id = "navLogout";
+        logoutBtn.textContent = "Logout";
+        logoutBtn.addEventListener("click", () => {
+          localStorage.removeItem("loggedInUser"); // clear login state
+          window.location.href = "index.html"; // redirect to home page
+        });
+        nav.appendChild(logoutBtn);
+      }
+    }
+  });
+  </script>
+</body>
+</html>
