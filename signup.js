@@ -18,6 +18,11 @@ document.getElementById("signupForm").addEventListener("submit", async (e) => {
     return;
   }
 
+  if (!["localhost", "127.0.0.1"].includes(window.location.hostname)) {
+    alert("Sign-up requires a hosted CVCraft backend, which is not included in this static deployment.");
+    return;
+  }
+
   try {
     const response = await fetch("http://localhost:3000/signup", {
       method: "POST",

@@ -56,6 +56,11 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
+    if (!["localhost", "127.0.0.1"].includes(window.location.hostname)) {
+      alert("Sign-in requires a hosted CVCraft backend, which is not included in this static deployment.");
+      return;
+    }
+
     // -------------------- Send login request --------------------
     try {
       const response = await fetch("http://localhost:3000/login", {
